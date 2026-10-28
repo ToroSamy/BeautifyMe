@@ -2,9 +2,9 @@ package net.torosamy.beautifyMe.data
 
 
 import net.kyori.adventure.text.Component
-import net.minecraft.network.chat.IChatBaseComponent
+import net.minecraft.network.chat.Component as NmsComponent
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket
-import net.minecraft.server.level.EntityPlayer
+import net.minecraft.server.level.ServerPlayer
 import net.torosamy.beautifyMe.BeautifyMe
 import net.torosamy.beautifyMe.api.BeautifyMeAPI
 import net.torosamy.beautifyMe.api.BeautifyMeAPI.UPDATE_DISPLAY_NAME_SET
@@ -16,7 +16,7 @@ import org.bukkit.boss.BarColor
 import org.bukkit.boss.BarStyle
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.configuration.file.YamlConfiguration
-import org.bukkit.craftbukkit.v1_21_R5.entity.CraftPlayer
+import org.bukkit.craftbukkit.entity.CraftPlayer
 import org.bukkit.entity.Player
 import org.bukkit.scoreboard.DisplaySlot
 import org.bukkit.scoreboard.Team
@@ -27,19 +27,19 @@ class Userdata {
     val username: String
 
     var broadcastEnable: Boolean = true
-    
+
     val broadcastMessages: ArrayList<List<String>> = arrayListOf()
-    
+
     var broadcastMessagesIndex: Int = 0
 
     var scoreboardEnable: Boolean = true
-    
+
     var scoreBoardTitle: String? = null
-    
+
     val scoreBoardLines: ArrayList<String> = arrayListOf()
 
-    var tabHeaderEnable: Boolean = true 
-    
+    var tabHeaderEnable: Boolean = true
+
     val tabHeader: ArrayList<String> = arrayListOf()
 
     var tabFooterEnable: Boolean = true
@@ -47,11 +47,11 @@ class Userdata {
     val tabFooter: ArrayList<String> = arrayListOf()
 
     var nameListForce: Boolean = false
-    
+
     var nameListEnabled: Boolean = true
-    
+
     var nameList: String? = null
-    
+
     var joinBroadcastEnable: Boolean = true
 
     var joinBroadcastTitle: String? = null
@@ -61,11 +61,11 @@ class Userdata {
     var joinMessageEnable: Boolean = true
 
     var joinMessage:String? = null
-    
+
     var quitMessageEnable: Boolean = true
 
     var quitMessage:String? = null
-    
+
     var joinMotdEnable:Boolean = true
 
     val joinMotdMessages: ArrayList<String> = arrayListOf()
@@ -73,38 +73,38 @@ class Userdata {
     var namePrefix: String? = null
 
     var nameSuffix: String? = null
-    
+
     var nameBelow: String? = null
-    
+
     var namePrefixEnable: Boolean = true
-    
+
     var nameSuffixEnable: Boolean = true
-    
+
     var nameBelowEnable: Boolean = true
-    
+
     var bossbarEnabled: Boolean = true
-    
+
     val config: ConfigurationSection
-    
+
     companion object {
         public fun generate(config: ConfigurationSection): Userdata? {
             config.getString("username", null) ?: return null
-            
+
             return Userdata(config)
         }
     }
-    
+
     public constructor(username: String) {
         this.username = username
-        
+
         this.config = YamlConfiguration()
     }
 
     private constructor(config: ConfigurationSection) {
         this.username = config.getString("username")!!
-        
+
         this.config = config
-        
+
         this.broadcastEnable = config.getBoolean("broadcastEnable", true)
 
         val broadcastMessagesSection = config.getConfigurationSection("broadcastMessages")
@@ -112,58 +112,58 @@ class Userdata {
         broadcastMessagesSection?.getKeys(false)?.forEach {
             this.broadcastMessages.add(broadcastMessagesSection.getStringList(it))
         }
-        
+
         this.scoreboardEnable = config.getBoolean("scoreboardEnable", true)
 
         this.scoreBoardTitle = config.getString("scoreboardTitle", null)
 
         this.scoreBoardLines.addAll(config.getStringList("scoreboardLines"))
-        
+
         this.tabHeaderEnable = config.getBoolean("tabHeaderEnable", true)
-        
+
         this.tabHeader.addAll(config.getStringList("tabHeader"))
-        
+
         this.tabFooterEnable = config.getBoolean("tabFooterEnable", true)
-        
+
         this.tabFooter.addAll(config.getStringList("tabFooter"))
-        
+
         this.nameListForce = config.getBoolean("nameListForce", false)
-        
+
         this.nameListEnabled = config.getBoolean("nameListEnabled", true)
-        
+
         this.nameList = config.getString("nameList", null)
-        
+
         this.joinBroadcastEnable = config.getBoolean("joinBroadcastEnable", true)
-        
+
         this.joinBroadcastTitle = config.getString("joinBroadcastTitle", null)
-        
+
         this.joinBroadcastSubTitle = config.getString("joinBroadcastSubTitle", null)
-    
+
         this.joinMessageEnable = config.getBoolean("joinMessageEnable", true)
-        
+
         this.joinMessage = config.getString("joinMessage", null)
-        
+
         this.quitMessageEnable = config.getBoolean("quitMessageEnable", true)
-        
+
         this.quitMessage = config.getString("quitMessage", null)
-        
+
         this.joinMotdEnable = config.getBoolean("joinMotdEnable", true)
-        
+
         this.joinMotdMessages.addAll(config.getStringList("joinMotdMessages"))
-        
+
         this.namePrefix = config.getString("namePrefix", null)
-        
+
         this.nameSuffix = config.getString("nameSuffix", null)
-        
+
         this.nameBelow = config.getString("nameBelow", null)
-        
+
         this.namePrefixEnable = config.getBoolean("namePrefixEnable", true)
-        
+
         this.nameSuffixEnable = config.getBoolean("nameSuffixEnable", true)
-        
+
         this.nameBelowEnable = config.getBoolean("nameBelowEnable", true)
     }
-    
+
     public fun saveConfig() {
         this.config.set("username", this.username)
         this.config.set("broadcastEnable", this.broadcastEnable)
@@ -179,7 +179,7 @@ class Userdata {
         this.config.set("namePrefixEnable", this.namePrefixEnable)
         this.config.set("nameSuffixEnable", this.nameSuffixEnable)
         this.config.set("nameBelowEnable", this.nameBelowEnable)
-        
+
         val userdataFolder = File(BeautifyMe.plugin.getDataFolder(), "userdata")
 
         if (!userdataFolder.exists()) {
@@ -193,7 +193,7 @@ class Userdata {
             throw RuntimeException(e)
         }
     }
-    
+
     public fun broadcast(player: Player): Boolean {
         if (player.name != this.username || !player.isOnline) {
             return false
@@ -220,7 +220,7 @@ class Userdata {
         messages[broadcastMessagesIndex].forEach{
             player.sendMessage(MessageUtil.format(player, it))
         }
-        
+
         return true
     }
 
@@ -251,12 +251,12 @@ class Userdata {
         toggleScoreBoard(player)
     }
 
-    
+
     public fun toggleScoreBoard(player: Player): Boolean {
         val oldValue = this.scoreboardEnable
-        
+
         this.scoreboardEnable = !this.scoreboardEnable
-        
+
         if (!scoreboard(player)) {
             this.scoreboardEnable = oldValue
         }
@@ -268,7 +268,7 @@ class Userdata {
         if (player.name != this.username || !player.isOnline) {
             return false
         }
-        
+
         val default = ConfigUtil.mainConfig.tabList
 
         if (!default.headerEnabled || !this.tabHeaderEnable) {
@@ -286,7 +286,7 @@ class Userdata {
 
     public fun toggleTabHeader(player: Player): Boolean {
         val oldValue = this.tabHeaderEnable
-        
+
         this.tabHeaderEnable = !this.tabHeaderEnable
 
         if (!tabHeader(player)) {
@@ -300,7 +300,7 @@ class Userdata {
         if (player.name != this.username || !player.isOnline) {
             return false
         }
-        
+
         val default = ConfigUtil.mainConfig.tabList
 
         if (!default.footerEnabled || !this.tabFooterEnable) {
@@ -330,12 +330,12 @@ class Userdata {
         if (player.name != this.username || !player.isOnline) {
             return false
         }
-        
-        val entries: ArrayList<EntityPlayer> = ArrayList()
+
+        val entries: ArrayList<ServerPlayer> = ArrayList()
 
         for (targetPlayer in Bukkit.getOnlinePlayers()) {
             val targetEntityPlayer = (targetPlayer as CraftPlayer).handle
-            
+
             targetEntityPlayer.listName = BeautifyMeAPI
                 .getUserdata(targetPlayer.name)
                 .getNameList(targetPlayer, username)
@@ -344,31 +344,33 @@ class Userdata {
         }
 
         val packet = ClientboundPlayerInfoUpdatePacket(UPDATE_DISPLAY_NAME_SET, entries)
-        (player as CraftPlayer).handle.g.b(packet)
-        
+        (player as CraftPlayer).handle.connection.send(packet)
+
         return true
     }
-    
-    public fun getNameList(holder: Player, viewerName: String): IChatBaseComponent {
+
+    public fun getNameList(holder: Player, viewerName: String): NmsComponent {
         val userdata = BeautifyMeAPI.getUserdata(viewerName)
-        
-        val enabled = 
+
+        val enabled =
             this.nameListForce ||
-            (ConfigUtil.mainConfig.tabList.nameListEnabled && userdata.nameListEnabled)
-        
+                    (ConfigUtil.mainConfig.tabList.nameListEnabled && userdata.nameListEnabled)
+
         if (!enabled) {
-            return MessageUtil.nmsComponent(this.username)
+            return BeautifyMeAPI.nmsComponent(this.username)
         }
-        
-        val nameList = if (!holder.hasPermission(ConfigUtil.mainConfig.tabList.customNameListPermission) || this.nameList == null)
+
+        val customNameList = this.nameList
+
+        val nameList = if (!holder.hasPermission(ConfigUtil.mainConfig.tabList.customNameListPermission) || customNameList == null)
             ConfigUtil.mainConfig.tabList.nameList else
-            this.nameList
-        
-        return MessageUtil.nmsComponent(holder, nameList)
+            customNameList
+
+        return BeautifyMeAPI.nmsComponent(holder, nameList)
     }
     public fun toggleNameList(player: Player): Boolean {
         val oldValue = this.nameListEnabled
-        
+
         this.nameListEnabled = !this.nameListEnabled
 
         if (!nameList(player)) {
@@ -380,29 +382,29 @@ class Userdata {
 
     public fun toggleNameListForce(): Boolean {
         this.nameListForce = !this.nameListForce
-        
+
         return this.nameListForce
     }
-    
+
     public fun joinBroadcast(player: Player): Boolean {
         if (player.name != this.username || !player.isOnline) {
             return false
         }
-        
+
         val default = ConfigUtil.mainConfig.joinBroadcast
-        
+
         if (!default.enabled || !this.joinBroadcastEnable) {
             return true
         }
-        
+
         val title = if (!player.hasPermission(default.customPermission) || this.joinBroadcastTitle == null)
             default.title else
             this.joinBroadcastTitle
-        
+
         val subTitle = if (!player.hasPermission(default.customPermission) || this.joinBroadcastSubTitle == null)
             default.subTitle else
             this.joinBroadcastSubTitle
-        
+
         player.sendTitle(
             MessageUtil.format(player, title),
             MessageUtil.format(player,subTitle)
@@ -416,7 +418,7 @@ class Userdata {
         return this.joinBroadcastEnable
     }
 
-    
+
     public fun toggleJoinMessage(): Boolean {
         this.joinMessageEnable = !this.joinMessageEnable
 
@@ -435,9 +437,9 @@ class Userdata {
         if (player.name != this.username || !player.isOnline) {
             return false
         }
-        
+
         val default = ConfigUtil.mainConfig.joinMotd
-        
+
         if (!default.enabled || !this.joinMotdEnable) {
             return true
         }
@@ -449,7 +451,7 @@ class Userdata {
         messages.forEach {
             player.sendMessage(MessageUtil.format(player, it))
         }
-        
+
         return true
     }
 
@@ -471,13 +473,13 @@ class Userdata {
             return true
         }
         val scoreboard = Bukkit.getScoreboardManager().mainScoreboard
-        //TODO        
+        //TODO
 //        val below = scoreboard.getObjective("BELOW_NAME_OBJ") ?:
-//        
+//
 //        scoreboard.registerNewObjective("BELOW_NAME_OBJ", "dummy", MessageUtil.component(player, "<aqua>%player_name%测试信息"));
-//        
+//
 //        below.displaySlot = DisplaySlot.BELOW_NAME
-        
+
         var team = scoreboard.getTeam(player.name)
 
         if (team == null) {
@@ -489,15 +491,15 @@ class Userdata {
         if (!team.hasEntry(player.name)) {
             team.addEntry(player.name)
         }
-        
+
         team.prefix(nameTagPrefix(player))
         team.suffix(nameTagSuffix(player))
-        
+
         player.scoreboard = scoreboard
-        
+
         return true
     }
-    
+
     public fun toggleNameTagPrefix(): Boolean {
         this.namePrefixEnable = !this.namePrefixEnable
         return this.namePrefixEnable
@@ -527,21 +529,21 @@ class Userdata {
 
         return MessageUtil.component(player, this.nameBelow)
     }
-    
+
     private fun nameTagPrefix(player: Player): Component {
         val default = ConfigUtil.mainConfig.nameTag
-        
+
         if (!default.enabled || !this.namePrefixEnable) {
             return Component.empty()
         }
-        
+
         if (!player.hasPermission(default.customPermission) || this.namePrefix == null) {
             return MessageUtil.component(player, default.prefix)
         }
 
         return MessageUtil.component(player, this.namePrefix)
     }
-    
+
     private fun nameTagSuffix(player: Player): Component {
         val default = ConfigUtil.mainConfig.nameTag
 
@@ -562,7 +564,7 @@ class Userdata {
         }
 
         val oldValue = this.bossbarEnabled
-        
+
         this.bossbarEnabled = !this.bossbarEnabled
 
         Bukkit.getBossBars().forEach {
@@ -573,15 +575,15 @@ class Userdata {
         if (this.bossbarEnabled && !bossbar(player)) {
             this.bossbarEnabled = oldValue
         }
-        
+
         return this.bossbarEnabled
     }
-    
+
     public fun bossbar(player: Player): Boolean {
         if (player.name != this.username || !player.isOnline) {
             return false
         }
-        
+
         if (!ConfigUtil.mainConfig.bossbar.enabled || !this.bossbarEnabled) {
             return true
         }
@@ -595,7 +597,7 @@ class Userdata {
         bossbar.setTitle(MessageUtil.format(player, ConfigUtil.mainConfig.bossbar.info.text))
 
         bossbar.addPlayer(player)
-        
+
         return false
     }
 }

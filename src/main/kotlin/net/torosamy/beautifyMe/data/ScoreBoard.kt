@@ -1,28 +1,27 @@
 package net.torosamy.beautifyMe.data
 
-import net.minecraft.network.chat.IChatBaseComponent
+import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ClientboundResetScorePacket
-import net.minecraft.network.protocol.game.PacketPlayOutScoreboardDisplayObjective
-import net.minecraft.network.protocol.game.PacketPlayOutScoreboardObjective
-import net.minecraft.network.protocol.game.PacketPlayOutScoreboardScore
+import net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket
+import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket
+import net.minecraft.network.protocol.game.ClientboundSetScorePacket
 import net.minecraft.world.scores.DisplaySlot
+import net.minecraft.world.scores.Objective
 import net.minecraft.world.scores.Scoreboard
-import net.minecraft.world.scores.ScoreboardObjective
-import net.minecraft.world.scores.criteria.IScoreboardCriteria
+import net.minecraft.world.scores.criteria.ObjectiveCriteria
 import net.torosamy.beautifyMe.api.BeautifyMeAPI
 import net.torosamy.beautifyMe.utils.ConfigUtil
-import net.torosamy.torosamyCore.utils.MessageUtil
-import org.bukkit.craftbukkit.v1_21_R5.entity.CraftPlayer
+import org.bukkit.craftbukkit.entity.CraftPlayer
 import org.bukkit.entity.Player
 import java.util.*
 
 
 class ScoreBoard {
-    private val empty: ScoreboardObjective
+    private val empty: Objective
 
     private val scoreboard: Scoreboard
 
-    private val objective: ScoreboardObjective
+    private val objective: Objective
 
     private val username: String
 
@@ -37,22 +36,22 @@ class ScoreBoard {
 
         val title = BeautifyMeAPI.getUserdata(username).scoreBoardTitle ?: ConfigUtil.mainConfig.scoreboard.board.title
 
-        this.objective = ScoreboardObjective(
+        this.objective = Objective(
             scoreboard,
             this.username,
-            IScoreboardCriteria.c,
-            MessageUtil.nmsComponent(title),
-            IScoreboardCriteria.EnumScoreboardHealthDisplay.a,
+            ObjectiveCriteria.DUMMY,
+            BeautifyMeAPI.nmsComponent(title),
+            ObjectiveCriteria.RenderType.INTEGER,
             false,
             null
         )
 
-        this.empty = ScoreboardObjective(
+        this.empty = Objective(
             Scoreboard(),
             this.username,
-            IScoreboardCriteria.c,
-            IChatBaseComponent.i(),
-            IScoreboardCriteria.EnumScoreboardHealthDisplay.a,
+            ObjectiveCriteria.DUMMY,
+            Component.empty(),
+            ObjectiveCriteria.RenderType.INTEGER,
             false,
             null
         );
@@ -69,13 +68,13 @@ class ScoreBoard {
 
         val nms = (player as CraftPlayer).handle
 
-        nms.g.b(PacketPlayOutScoreboardObjective(objective, 0))
-        nms.g.b(PacketPlayOutScoreboardDisplayObjective(DisplaySlot.b, objective))
+        nms.connection.send(ClientboundSetObjectivePacket(objective, ClientboundSetObjectivePacket.METHOD_ADD))
+        nms.connection.send(ClientboundSetDisplayObjectivePacket(DisplaySlot.SIDEBAR, objective))
 
         this.lines.clear()
-        
+
         val userdata = BeautifyMeAPI.getUserdata(username)
-        
+
         if (!player.hasPermission(ConfigUtil.mainConfig.scoreboard.customPermission) || userdata.scoreBoardLines.isEmpty()) {
             this.lines.addAll(ConfigUtil.mainConfig.scoreboard.board.lines)
         }else {
@@ -87,7 +86,7 @@ class ScoreBoard {
 
     public fun update(player: Player) {
         init(player)
-        
+
         if (player.name != username || !player.isOnline) {
             return
         }
@@ -97,15 +96,15 @@ class ScoreBoard {
         for (i in 0 until lines.size) {
             val line = this.lines[i]
 
-            val packet = PacketPlayOutScoreboardScore(
+            val packet = ClientboundSetScorePacket(
                 line,
                 player.name,
                 this.lines.size - i,
-                Optional.of(MessageUtil.nmsComponent(player, line)),
+                Optional.of(BeautifyMeAPI.nmsComponent(player, line)),
                 Optional.empty()
             )
 
-            nms.g.b(packet)
+            nms.connection.send(packet)
         }
     }
 
@@ -113,15 +112,15 @@ class ScoreBoard {
         if (!inited) {
             return
         }
-        
+
         if (player.name != username || !player.isOnline) {
             return
         }
 
-        (player as CraftPlayer).handle.g.b(PacketPlayOutScoreboardObjective(empty, 1))
+        (player as CraftPlayer).handle.connection.send(ClientboundSetObjectivePacket(empty, ClientboundSetObjectivePacket.METHOD_REMOVE))
 
         this.lines.forEach{
-            player.handle.g.b(ClientboundResetScorePacket(it, player.name))
+            player.handle.connection.send(ClientboundResetScorePacket(it, player.name))
         }
 
         inited = false
