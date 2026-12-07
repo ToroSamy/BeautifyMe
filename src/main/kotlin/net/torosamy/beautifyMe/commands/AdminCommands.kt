@@ -20,9 +20,11 @@ class AdminCommands {
     fun reloadConfig(sender: CommandSender) {
         ConfigUtil.reloadConfig()
         BeautifyMeAPI.loadUserdata()
-        
+        BeautifyMeAPI.cleanupLegacyBossbar()
+
         Bukkit.getOnlinePlayers().forEach {
             BeautifyMeAPI.getUserdata(it.name).reloadScoreBoard(it)
+            BeautifyMeAPI.getUserdata(it.name).bossbar(it)
         }
         
         sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.reloadMessage))

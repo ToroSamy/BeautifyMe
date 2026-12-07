@@ -3,6 +3,8 @@ package net.torosamy.beautifyMe.api
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer
 import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Action
+import net.minecraft.server.level.ServerBossEvent
+import net.minecraft.world.BossEvent as NmsBossEvent
 import net.torosamy.beautifyMe.BeautifyMe
 import net.torosamy.beautifyMe.data.ScoreBoard
 import net.torosamy.beautifyMe.data.Userdata
@@ -13,7 +15,8 @@ import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.boss.BarColor
 import org.bukkit.boss.BarStyle
-import org.bukkit.boss.KeyedBossBar
+import org.bukkit.boss.BossBar
+import org.bukkit.craftbukkit.boss.CraftBossBar
 import org.bukkit.craftbukkit.util.CraftChatMessage
 import org.bukkit.entity.Player
 import java.util.*
@@ -23,6 +26,8 @@ import java.util.concurrent.ConcurrentHashMap
 object BeautifyMeAPI {
     private val bossBarNamespacedKey: NamespacedKey = NamespacedKey(BeautifyMe.plugin, BeautifyMe.plugin.name)
 
+    private val bossBarUuid: UUID = UUID.fromString("6a1f0c93-3d8b-4c1e-9f27-5b6e8d0a4c31")
+
     public val UPDATE_DISPLAY_NAME_SET: EnumSet<Action> = EnumSet.of(Action.UPDATE_DISPLAY_NAME)
 
     private val gsonComponentSerializer: GsonComponentSerializer = GsonComponentSerializer.gson()
@@ -30,6 +35,8 @@ object BeautifyMeAPI {
     private val userdatas: ConcurrentHashMap<String, Userdata> = ConcurrentHashMap()
 
     private val scoreboards: ConcurrentHashMap<String, ScoreBoard> = ConcurrentHashMap()
+
+    private var bossBar: BossBar? = null
 
     public fun nmsComponent(text: String): Component {
         return nmsComponent(null, text)
@@ -69,18 +76,38 @@ object BeautifyMeAPI {
         }
     }
 
-    public fun getBossbar(): KeyedBossBar {
-        val bossBar = Bukkit.getBossBar(bossBarNamespacedKey)
-
-        if (bossBar != null) {
-            return bossBar
+    public fun getBossbar(): BossBar {
+        bossBar?.let {
+            return it
         }
 
-        return Bukkit.createBossBar(
-            bossBarNamespacedKey,
-            MessageUtil.format(ConfigUtil.mainConfig.bossbar.info.text),
-            BarColor.valueOf(ConfigUtil.mainConfig.bossbar.info.color),
-            BarStyle.valueOf(ConfigUtil.mainConfig.bossbar.info.style)
+        val bar = CraftBossBar(
+            ServerBossEvent(bossBarUuid, Component.empty(), NmsBossEvent.BossBarColor.WHITE, NmsBossEvent.BossBarOverlay.PROGRESS)
         )
+
+        bar.setTitle(MessageUtil.format(ConfigUtil.mainConfig.bossbar.info.text))
+
+        bar.color = BarColor.valueOf(ConfigUtil.mainConfig.bossbar.info.color)
+
+        bar.style = BarStyle.valueOf(ConfigUtil.mainConfig.bossbar.info.style)
+
+        bossBar = bar
+
+        return bar
+    }
+
+    public fun hideBossbar(player: Player) {
+        bossBar?.removePlayer(player)
+    }
+
+
+    public fun cleanupLegacyBossbar() {
+        Bukkit.getBossBars().asSequence()
+            .filter { it.key.namespace == bossBarNamespacedKey.namespace }
+            .toList()
+            .forEach {
+                it.removeAll()
+                Bukkit.removeBossBar(it.key)
+            }
     }
 }

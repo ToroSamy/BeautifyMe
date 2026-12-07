@@ -50,6 +50,8 @@ class JoinQuitListener : Listener {
     
     @EventHandler
     fun onPlayerQuit(event: PlayerQuitEvent) {
+        BeautifyMeAPI.hideBossbar(event.player)
+
         val userdata = BeautifyMeAPI.getUserdata(event.player.name)
         
         if (!ConfigUtil.mainConfig.quitMessage.enabled || !userdata.quitMessageEnable) {

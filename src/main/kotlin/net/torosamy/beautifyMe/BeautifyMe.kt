@@ -22,6 +22,12 @@ class BeautifyMe : JavaPlugin() {
         ListenerUtil.registerListener()
         
         BeautifyMeAPI.loadUserdata()
+
+        BeautifyMeAPI.cleanupLegacyBossbar()
+
+        Bukkit.getOnlinePlayers().forEach {
+            BeautifyMeAPI.getUserdata(it.name).bossbar(it)
+        }
         
         Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a插件 &eBeautifyMe &a成功开启喵~"))
         Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))

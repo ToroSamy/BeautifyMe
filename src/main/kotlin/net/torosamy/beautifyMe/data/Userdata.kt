@@ -572,7 +572,7 @@ class Userdata {
         }
         getBossbar().removePlayer(player)
 
-        if (this.bossbarEnabled && !bossbar(player)) {
+        if (this.bossbarEnabled && bossbar(player)) {
             this.bossbarEnabled = oldValue
         }
 
