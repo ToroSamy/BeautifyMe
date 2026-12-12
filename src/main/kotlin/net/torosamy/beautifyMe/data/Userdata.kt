@@ -218,7 +218,7 @@ class Userdata {
         }
 
         messages[broadcastMessagesIndex].forEach{
-            player.sendMessage(MessageUtil.format(player, it))
+            player.sendMessage(MessageUtil.component(player, it))
         }
 
         return true
@@ -272,7 +272,7 @@ class Userdata {
         val default = ConfigUtil.mainConfig.tabList
 
         if (!default.headerEnabled || !this.tabHeaderEnable) {
-            player.playerListHeader = ""
+            player.sendPlayerListHeader(Component.empty())
             return true
         }
 
@@ -280,7 +280,7 @@ class Userdata {
             ConfigUtil.mainConfig.tabList.header.joinToString("\n&r") else
             this.tabHeader.joinToString("\n&r")
 
-        player.playerListHeader = MessageUtil.format(player, header)
+        player.sendPlayerListHeader(MessageUtil.component(player, header))
         return true
     }
 
@@ -304,7 +304,7 @@ class Userdata {
         val default = ConfigUtil.mainConfig.tabList
 
         if (!default.footerEnabled || !this.tabFooterEnable) {
-            player.playerListFooter = ""
+            player.sendPlayerListFooter(Component.empty())
             return true
         }
 
@@ -312,7 +312,7 @@ class Userdata {
             ConfigUtil.mainConfig.tabList.footer.joinToString("\n&r") else
             this.tabFooter.joinToString("\n&r")
 
-        player.playerListFooter = MessageUtil.format(player, footer)
+        player.sendPlayerListFooter(MessageUtil.component(player, footer))
         return true
     }
 
@@ -405,10 +405,10 @@ class Userdata {
             default.subTitle else
             this.joinBroadcastSubTitle
 
-        player.sendTitle(
-            MessageUtil.format(player, title),
-            MessageUtil.format(player,subTitle)
-        )
+        player.showTitle(MessageUtil.title(
+            MessageUtil.component(player, title),
+            MessageUtil.component(player, subTitle)
+        ))
         return true
     }
 
@@ -449,7 +449,7 @@ class Userdata {
             joinMotdMessages
 
         messages.forEach {
-            player.sendMessage(MessageUtil.format(player, it))
+            player.sendMessage(MessageUtil.component(player, it))
         }
 
         return true
@@ -594,7 +594,7 @@ class Userdata {
 
         bossbar.color = BarColor.valueOf(ConfigUtil.mainConfig.bossbar.info.color)
 
-        bossbar.setTitle(MessageUtil.format(player, ConfigUtil.mainConfig.bossbar.info.text))
+        BeautifyMeAPI.setBossbarTitle(bossbar, MessageUtil.component(player, ConfigUtil.mainConfig.bossbar.info.text))
 
         bossbar.addPlayer(player)
 

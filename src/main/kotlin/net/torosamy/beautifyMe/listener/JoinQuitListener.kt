@@ -1,5 +1,6 @@
 package net.torosamy.beautifyMe.listener
 
+import net.kyori.adventure.text.Component
 import net.torosamy.beautifyMe.api.BeautifyMeAPI
 import net.torosamy.beautifyMe.utils.ConfigUtil
 import net.torosamy.torosamyCore.utils.MessageUtil
@@ -18,7 +19,7 @@ class JoinQuitListener : Listener {
 
         val joinMessage = getJoinMessage(player)
         if (joinMessage != null) {
-            event.joinMessage = joinMessage
+            event.joinMessage(joinMessage)
         }
         
         userdata.tabHeader(player)
@@ -30,9 +31,9 @@ class JoinQuitListener : Listener {
         userdata.reloadScoreBoard(player)
     }
 
-    fun getJoinMessage(player: Player): String? {
+    fun getJoinMessage(player: Player): Component? {
         if (ConfigUtil.mainConfig.firstJoinMessage.enabled && !player.hasPlayedBefore()) {
-            return MessageUtil.format(player, ConfigUtil.mainConfig.firstJoinMessage.message)
+            return MessageUtil.component(player, ConfigUtil.mainConfig.firstJoinMessage.message)
         }
 
         val userdata = BeautifyMeAPI.getUserdata(player.name)
@@ -42,7 +43,7 @@ class JoinQuitListener : Listener {
                 ConfigUtil.mainConfig.joinMessage.message else
                 userdata.joinMessage
             
-            return MessageUtil.format(player, message)
+            return MessageUtil.component(player, message)
         }
         
         return null
@@ -62,6 +63,6 @@ class JoinQuitListener : Listener {
             ConfigUtil.mainConfig.quitMessage.message else
             userdata.quitMessage
 
-        event.quitMessage = MessageUtil.format(event.player, message)
+        event.quitMessage(MessageUtil.component(event.player, message))
     }
 }

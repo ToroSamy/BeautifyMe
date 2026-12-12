@@ -238,10 +238,10 @@ class AdminCommands {
         Bukkit.getOnlinePlayers().forEach{ player: Player ->
             player.playSound(player.location, Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f)
             
-            player.sendTitle(
-                MessageUtil.format(player, ConfigUtil.mainConfig.titleBigPrefix + mainTitle),
-                MessageUtil.format(player, ConfigUtil.mainConfig.titleSmallPrefix + subTitle)
-            )
+            player.showTitle(MessageUtil.title(
+                MessageUtil.component(player, ConfigUtil.mainConfig.titleBigPrefix + mainTitle),
+                MessageUtil.component(player, ConfigUtil.mainConfig.titleSmallPrefix + subTitle)
+            ))
         }
         BeautifyMe.plugin.server.consoleSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.sendSuccess))
     }
@@ -250,10 +250,10 @@ class AdminCommands {
     @Permission("beautifyme.title.single")
     @CommandDescription("向玩家单独发送big-title")
     fun sendTitleToSingle(sender: CommandSender, @Argument("main") mainTitle: String, @Argument("sub") subTitle: String,@Argument("player") player: Player) {
-        player.sendTitle(
-            MessageUtil.format(player, ConfigUtil.mainConfig.titleBigPrefix + mainTitle),
-            MessageUtil.format(player, ConfigUtil.mainConfig.titleSmallPrefix + subTitle)
-        )
+        player.showTitle(MessageUtil.title(
+            MessageUtil.component(player, ConfigUtil.mainConfig.titleBigPrefix + mainTitle),
+            MessageUtil.component(player, ConfigUtil.mainConfig.titleSmallPrefix + subTitle)
+        ))
         BeautifyMe.plugin.server.consoleSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.sendSuccess))
     }
 

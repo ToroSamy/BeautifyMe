@@ -19,16 +19,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的broadcast的开关闭状态")
     fun playerToggleBroadcastSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.broadcast.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
         
         if (BeautifyMeAPI.getUserdata(sender.name).toggleBroadcast()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.broadcastToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.broadcastToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.broadcastToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.broadcastToggleClose))
         return
     }
 
@@ -37,16 +37,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的scoreboard的开关闭状态")
     fun playerToggleScoreboardSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.scoreboard.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleScoreBoard(sender)) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.scoreboardToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.scoreboardToggleOpen))
             return
         }
         
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.scoreboardToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.scoreboardToggleClose))
         return
     }
 
@@ -55,16 +55,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的tab页眉的开关闭状态")
     fun playerToggleTabHeaderSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.tabList.headerEnabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleTabHeader(sender)) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.tabListHeaderToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.tabListHeaderToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.tabListHeaderToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.tabListHeaderToggleClose))
         return
     }
 
@@ -74,16 +74,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的tab页脚的开关闭状态")
     fun playerToggleTabFooterSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.tabList.footerEnabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleTabFooter(sender)) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.tabListFooterToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.tabListFooterToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.tabListFooterToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.tabListFooterToggleClose))
         return
     }
 
@@ -93,16 +93,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的tab列表的开关闭状态")
     fun playerToggleNameListSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.tabList.nameListEnabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleNameList(sender)) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameListToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameListToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameListToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameListToggleClose))
         return
     }
 
@@ -111,16 +111,16 @@ class PlayerCommands {
     @CommandDescription("切换自己上线大标题的开关闭状态")
     fun playerToggleJoinBroadcastSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.joinBroadcast.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleJoinBroadcast()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.joinBroadcastToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.joinBroadcastToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.joinBroadcastToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.joinBroadcastToggleClose))
         return
     }
 
@@ -129,16 +129,16 @@ class PlayerCommands {
     @CommandDescription("切换自己上线公告的开关闭状态")
     fun playerToggleJoinMotdSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.joinMotd.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleJoinMotd()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.joinMotdToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.joinMotdToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.joinMotdToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.joinMotdToggleClose))
         return
     }
 
@@ -147,16 +147,16 @@ class PlayerCommands {
     @CommandDescription("切换自己上线消息的开关闭状态")
     fun playerToggleJoinMessageSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.joinMessage.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleJoinMessage()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.joinMessageToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.joinMessageToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.joinMessageToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.joinMessageToggleClose))
         return
     }
 
@@ -166,16 +166,16 @@ class PlayerCommands {
     @CommandDescription("切换自己下线消息的开关闭状态")
     fun playerToggleQuitMessageSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.quitMessage.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleQuitMessage()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.quitMessageToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.quitMessageToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.quitMessageToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.quitMessageToggleClose))
         return
     }
 
@@ -185,16 +185,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的bossbar的开关闭状态")
     fun playerToggleBossbarSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.bossbar.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleBossbar(sender)) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.bossbarToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.bossbarToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.bossbarToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.bossbarToggleClose))
         return
     }
 
@@ -203,16 +203,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的NameTag前缀的开关闭状态")
     fun playerToggleNameTagPrefixSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.nameTag.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleNameTagPrefix()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameTagPrefixToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameTagPrefixToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameTagPrefixToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameTagPrefixToggleClose))
         return
     }
 
@@ -222,16 +222,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的NameTag后缀的开关闭状态")
     fun playerToggleNameTagSuffixSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.nameTag.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleNameTagSuffix()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameTagSuffixToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameTagSuffixToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameTagSuffixToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameTagSuffixToggleClose))
         return
     }
 
@@ -240,16 +240,16 @@ class PlayerCommands {
     @CommandDescription("切换自己的NameTag下方信息的开关闭状态")
     fun playerToggleNameTagBelowSelf(sender: Player) {
         if(!ConfigUtil.mainConfig.nameTag.enabled) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.functionDisabled))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.functionDisabled))
             return
         }
 
         if (BeautifyMeAPI.getUserdata(sender.name).toggleNameTagBelow()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameTagBelowToggleOpen))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameTagBelowToggleOpen))
             return
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.nameTagBelowToggleClose))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.nameTagBelowToggleClose))
         return
     }
 }

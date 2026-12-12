@@ -1,7 +1,9 @@
 package net.torosamy.beautifyMe.api
 
+import net.kyori.adventure.text.Component as AdventureComponent
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer
 import net.minecraft.network.chat.Component
+import net.minecraft.network.protocol.game.ClientboundBossEventPacket
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Action
 import net.minecraft.server.level.ServerBossEvent
 import net.minecraft.world.BossEvent as NmsBossEvent
@@ -38,15 +40,15 @@ object BeautifyMeAPI {
 
     private var bossBar: BossBar? = null
 
-    public fun nmsComponent(text: String): Component {
+    fun nmsComponent(text: String): Component {
         return nmsComponent(null, text)
     }
 
-    public fun nmsComponent(player: Player?, text: String): Component {
+    fun nmsComponent(player: Player?, text: String): Component {
         return CraftChatMessage.fromJSON(gsonComponentSerializer.serialize(MessageUtil.component(player, text)))
     }
 
-    public fun loadUserdata() {
+    fun loadUserdata() {
         userdatas.clear()
 
         TorosamyCoreAPI.getConfigs(BeautifyMe.plugin, listOf("userdata")).values.forEach {
@@ -58,25 +60,25 @@ object BeautifyMeAPI {
         }
     }
 
-    public fun saveUserdata() {
+    fun saveUserdata() {
         userdatas.values.forEach {
             it.saveConfig()
         }
     }
 
-    public fun getScoreboard(username: String): ScoreBoard {
+    fun getScoreboard(username: String): ScoreBoard {
         return scoreboards.computeIfAbsent(username) {
             ScoreBoard(username)
         }
     }
 
-    public fun getUserdata(username: String): Userdata {
+    fun getUserdata(username: String): Userdata {
         return userdatas.computeIfAbsent(username) {
             Userdata(username)
         }
     }
 
-    public fun getBossbar(): BossBar {
+    fun getBossbar(): BossBar {
         bossBar?.let {
             return it
         }
@@ -85,7 +87,7 @@ object BeautifyMeAPI {
             ServerBossEvent(bossBarUuid, Component.empty(), NmsBossEvent.BossBarColor.WHITE, NmsBossEvent.BossBarOverlay.PROGRESS)
         )
 
-        bar.setTitle(MessageUtil.format(ConfigUtil.mainConfig.bossbar.info.text))
+        setBossbarTitle(bar, MessageUtil.component(ConfigUtil.mainConfig.bossbar.info.text))
 
         bar.color = BarColor.valueOf(ConfigUtil.mainConfig.bossbar.info.color)
 
@@ -96,12 +98,20 @@ object BeautifyMeAPI {
         return bar
     }
 
-    public fun hideBossbar(player: Player) {
+    fun setBossbarTitle(bossBar: BossBar, title: AdventureComponent) {
+        val handle = (bossBar as CraftBossBar).handle
+
+        handle.name = CraftChatMessage.fromJSON(gsonComponentSerializer.serialize(title))
+
+        handle.broadcast { event -> ClientboundBossEventPacket.createUpdateNamePacket(event) }
+    }
+
+    fun hideBossbar(player: Player) {
         bossBar?.removePlayer(player)
     }
 
 
-    public fun cleanupLegacyBossbar() {
+    fun cleanupLegacyBossbar() {
         Bukkit.getBossBars().asSequence()
             .filter { it.key.namespace == bossBarNamespacedKey.namespace }
             .toList()
